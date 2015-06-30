@@ -25,3 +25,43 @@ func IsUniqueChars(str string) bool {
 }
 ```
 Estimate time: O(n) Estimate required memory: O(1)
+
+## Implement a function void `reverse(char* str)` on C or C+. Function must do a cyclic shift of the string which ends with null symbol
+### Solution
+Let's find end of string (pre-end of string, because last symbol is `null`).
+Then we must swap chars from start to end while pointer don't third in the center.
+[CGO](https://golang.org/cmd/cgo/) is used in this solution:
+
+
+
+Code
+``` C++
+//strutil.h
+void reverse(char* str){
+    char* end = str;
+    char tmp;
+    if (str) {
+    	while (*end) {
+    		++end;
+    	}
+    	--end;
+    	while (str < end){
+    		tmp = *str;
+    		*str++ = *end;
+    		*end-- = tmp;
+    	}
+    }
+}
+```
+``` go
+// #include "strutil.h"
+import "C"
+
+func Reverse(str string) string {
+	ch := C.CString(str)
+	C.reverse(ch);
+	res := C.GoString(ch);
+	return res
+}
+```
+Estimate time: O(n) Estimate required memory: O(1)
