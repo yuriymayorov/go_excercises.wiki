@@ -32,9 +32,7 @@ Let's find end of string (pre-end of string, because last symbol is `null`).
 Then we must swap chars from start to end while pointer don't third in the center.
 [CGO](https://golang.org/cmd/cgo/) is used in this solution:
 
-
-
-Code
+Code:
 ``` C++
 //strutil.h
 void reverse(char* str){
@@ -62,6 +60,35 @@ func Reverse(str string) string {
 	C.reverse(ch);
 	res := C.GoString(ch);
 	return res
+}
+```
+Estimate time: O(n) Estimate required memory: O(1)
+
+## Write a function which detect if two string are permutation of each other
+### Solution
+Permutations have a feature, that each letter of one string contains the same number of times in other string.
+We just need to count how many times we found character in the string. And than compare arrays for each string.
+Important, that we use ASCII character set.
+Code:
+``` go
+func IsPermutation(s1 string, s2 string) bool {
+	if len(s1) != len(s2) {
+		return false
+	}
+
+	var letters [256]int
+	for _, c := range s1 {
+		letters[c]++;
+	}
+
+	for i := 0; i < len(s2); i++ {
+		letters[s2[i]]--
+		if letters[s2[i]] < 0 {
+			return false
+		}
+	}
+
+	return true
 }
 ```
 Estimate time: O(n) Estimate required memory: O(1)
