@@ -69,6 +69,7 @@ Estimate time: O(n) Estimate required memory: O(1)
 Permutations have a feature, that each letter of one string contains the same number of times in other string.
 We just need to count how many times we found character in the string. And than compare arrays for each string.
 Important, that we use ASCII character set.
+
 Code:
 ``` go
 func IsPermutation(s1 string, s2 string) bool {
@@ -92,3 +93,38 @@ func IsPermutation(s1 string, s2 string) bool {
 }
 ```
 Estimate time: O(n) Estimate required memory: O(1)
+
+## Write a function that compress string based on count of repeating letters. Example: aabcccccaaa->a2b1c5a3.
+Method should return source string. If compressed string is larger than source.
+### Solution
+We should use string buffer for this task. Let's count successively repeating letters and write them to our buffer:
+
+Code:
+``` go
+func Compress(str string) string {
+	size := countCompression(str)
+	if (size >= len(str)) {
+		return str
+	}
+
+	var buffer bytes.Buffer
+
+	last := str[0]
+	count := 1
+	for i := 1; i < len(str); i++ {
+		if str[i] == last{
+			count++
+		} else {
+			buffer.WriteString(string(last))
+			buffer.WriteString(strconv.Itoa(count))
+			last = str[i]
+			count = 1
+		}
+	}	
+
+	buffer.WriteString(string(last))
+	buffer.WriteString(strconv.Itoa(count))
+	return buffer.String()
+}
+```
+Estimate time: O(n) Estimate required memory: 0(n)
