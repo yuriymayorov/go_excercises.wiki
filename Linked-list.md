@@ -1,7 +1,7 @@
 ## Implement algorithm which deletes all duplicates from linked list
 ### Solution
 To delete all copies from linked list we need before to find them. Map is suitable for this purpose.
-The algorithm performs a pass list and adds elements to map. When copy is founded algorithm deletes an element from linked list:
+The algorithm performs a pass list and adds elements to map. When copy is found algorithm removes an element from linked list:
 
 Code:
 ``` go
